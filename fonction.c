@@ -1,104 +1,63 @@
-/* ========================================
- *
- * Copyright YOUR COMPANY, THE YEAR
- * All Rights Reserved
- * UNPUBLISHED, LICENSED SOFTWARE.
- *
- * CONFIDENTIAL AND PROPRIETARY INFORMATION
- * WHICH IS THE PROPERTY OF your company.
- *
- * ========================================
-*/
 #include <stdlib.h>
-#include<stdio.h>
+#include <stdio.h>
 #include "fonction.h"
-#define N 200 // on utilise 16 caracteres +1 pour le \0
-char message[N] ;
-#define pi 3.14159
+#define N 200 // on utilise N à calculer caracteres +1 pour le \0
+static char message[N];
+
 void startup()
 {
- // to fill
     Clock_Start();
     UART_Start();
+
+    PGA_1_Start();            
+    PGA_2_Start();
+    PGA_3_Start();
+    AMux_Start();             
+
     ADC_SAR_Start();
-    ADC_SAR_1_Start();
-    ADC_SAR_1_Start();
-    
-    ADC_SAR_StartConvert();
-    ADC_SAR_1_StartConvert();
+    ADC_DelSig_Start();
+
+    ADC_DelSig_StartConvert();
     Timer_Start();
     isr_StartEx(isrTimer);
-    
 }
+
 CY_ISR(isrTimer)
 {
-    float tension1;
-    uint8 valeur1 ;
-    float tension2;
-    uint8 valeur2 ;
-    Timer_ReadStatusRegister();
-    /*q11***
-    char *message = (char*) malloc(N*sizeof(char));
-    message="Bonjour !\r\n" ;            ****/
-    /*q7***LCD_PrintString("Bonjour ! ");****/
-    /*q8***
-    LCD_Position(1, 0);
-    LCD_PrintString("Bonjour ! ");       ****/
-    /*q9***/
-    /*LCD_Position(1, 0);
-    LCD_PrintString(message) ;          ****/
-    /*q13***
-    LCD_Position(1, 0);
-    LCD_PrintString(message);           ****/
-    /*q15***
-    uint8 a = 127;
-    LCD_Position(0,1) ;
-    LCD_PrintNumber(a) ;                ****/
-    /*Partie 3***
-    static volatile uint8 a = 0;
-    char *message = (char*) malloc(N*sizeof(char));   
-    a++ ;
-    snprintf(message, N,"a = %d ", a);   
-    LCD_Position(0,0) ;
-    LCD_PrintString(message);          ****/
-    /****
-    static volatile uint8 a = 0;
-    ADC_SAR_IsEndConversion(ADC_SAR_WAIT_FOR_RESULT);
-    a = ADC_SAR_GetResult8() ;
-    snprintf(message, N,"a = %d ", a);  
-    LCD_Position(0,0);
-    LCD_PrintString(message);           ****/
-    /*Partie4***
-    snprintf(message, N,"pi = %.5f ", pi);
-    LCD_Position(0,0);
-    LCD_PrintString(message);           ****/
-    /*Partie 4.3 : voltmetre (sans UART)*/
+    uint16 TC = 0 ;    
+    uint16 VTempTC ;
+   
+    uint16 LM35CZ ;
+    uint16 VLM35CZ ;
     
-    /**************************TP5*/
-    //V1
+    int16  PT100= 0;
+    uint16 VTempPT100 ;
+
+    Timer_ReadStatusRegister();   
     /*
+    // Voie 0 de AMux : Thermocouple
+    AMux_Select(0);
+    ADC_SAR_StartConvert();
     ADC_SAR_IsEndConversion(ADC_SAR_WAIT_FOR_RESULT);
-    valeur  = ADC_SAR_GetResult8();
-    tension = ADC_SAR_CountsTo_Volts(valeur);
-    snprintf(message, N, "%.2f\r\n", tension);
-    UART_PutString(message);
+    tc = ADC_SAR_GetResult16();
+    ADC_SAR_StopConvert();
+*/
+    // Voie 1 de AMux :LM35CZ
+    AMux_Select(1);
+    ADC_SAR_StartConvert();
+    ADC_SAR_IsEndConversion(ADC_SAR_WAIT_FOR_RESULT);
+    LM35CZ = ADC_SAR_GetResult16();
+    VLM35CZ = ADC_SAR_CountsTo_mVolts(LM35CZ) / 4 ;
+    ADC_SAR_StopConvert();
+/*
+    // PT100
+    ADC_DelSig_IsEndConversion(ADC_DelSig_WAIT_FOR_RESULT);
+    pt100 = ADC_DelSig_GetResult16();
     */
-    //V2
-    ADC_SAR_IsEndConversion(ADC_SAR_WAIT_FOR_RESULT);
-    ADC_SAR_1_IsEndConversion(ADC_SAR_1_WAIT_FOR_RESULT);
-
-    valeur1 = ADC_SAR_GetResult8();
-    valeur2 = ADC_SAR_1_GetResult8();
-
-    tension1 = ADC_SAR_CountsTo_Volts(valeur1);
-    tension2 = ADC_SAR_1_CountsTo_Volts(valeur2);
-
     sprintf(message,
-        "{\"POT1\": {\"name\": \"POT1\", \"value\": %.2f},"
-        "\"POT2\": {\"name\": \"POT2\", \"value\": %.2f}}\r\n",tension1, tension2);
+        "{\"TC\": {\"value\": %u ,\"unit\": \"mV\"},"
+        "\"LM35CZ\": {\"value\": %u , \"unit\": \"mV\"},"
+        "\"PT100\": {\"value\": %u, \"unit\": \"mV\"}}\r\n",
+        TC, VLM35CZ, PT100);
     UART_PutString(message);
-    
-    
 }
-
-/* [] END OF FILE */

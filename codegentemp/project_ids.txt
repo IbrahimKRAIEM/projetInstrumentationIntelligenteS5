@@ -1,0 +1,13 @@
+C:\Users\prepa\Downloads\travaux\PAII-V3\liaison_serie.cydsn\liaison_serie.cyprj|4f9b55d6-91d9-4aa7-ab50-7728c59a7694
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\default\CyAnnotationLibrary\CyAnnotationLibrary.cylib\CyAnnotationLibrary.cyprj|600126a2-a1e5-4e5b-ac6c-3e4ae2027db8
+C:\Users\prepa\Documents\PSoC Creator\4.4\Downloads ( 4.4).cylib\Downloads ( 4.4).cyprj|391d3caf-7023-4302-b320-56fbaa0afe6b
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibraryupdates\CyComponentLibraryUpdates.cylib\CyComponentLibraryUpdates.cyprj|d0bd82d5-d68c-45ec-a55b-67e41d7e092d
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibrary\CyComponentLibrary.cylib\CyComponentLibrary.cyprj|315b69a6-bbf9-454b-8a37-4861f8f92089
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cyprimitives\CyPrimitives.cylib\CyPrimitives.cyprj|d42a6a1a-2eac-4164-9d03-d54c6583ce86
+C:\Users\prepa\Downloads\travaux\PAII-V3\liaison_serie2.cydsn\liaison_serie2.cyprj|4a4c60b5-bc60-444d-97a4-cdc132cc00c9
+C:\Users\prepa\Downloads\travaux\PAII-V3\Reception.cydsn\Reception.cyprj|7fce88ab-830e-471d-b3f1-0fcb0d88901f
+C:\Users\prepa\Downloads\travaux\PAII-V3\Acquisition1.cydsn\Acquisition1.cyprj|df90c54b-32a1-4140-8f74-6eebf6df4e5e
+C:\Users\prepa\Downloads\travaux\PAII-V3\LCD.cydsn\LCD.cyprj|9d06373f-837c-4d67-af1d-f1e7c2c1f1ef
+C:\Users\prepa\Downloads\travaux\PAII-V3\NODERED.cydsn\NODERED.cyprj|266784ea-26e4-4303-b05c-4f312e00324e
+C:\Users\prepa\Downloads\travaux\PAII-V3\ProjetINSTRU.cydsn\ProjetINSTRU.cyprj|1ad08371-8a48-4781-8c5e-9dfc72447d38
+C:\Users\prepa\Downloads\travaux\PAII-V3\ProjetINSTRU_LM35CZ.cydsn\ProjetINSTRU_LM35CZ.cyprj|c415bc4c-e2f6-49f0-96a1-6cd84059f3e6
