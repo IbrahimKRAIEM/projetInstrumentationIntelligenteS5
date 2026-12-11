@@ -13,8 +13,8 @@
         "z": "99a9c02e78bb8cb1",
         "name": "",
         "serial": "7ef43fb964492584",
-        "x": 110,
-        "y": 400,
+        "x": 190,
+        "y": 460,
         "wires": [
             [
                 "045be211d53d0d8b",
@@ -27,7 +27,7 @@
         "type": "debug",
         "z": "99a9c02e78bb8cb1",
         "name": "debug 1",
-        "active": false,
+        "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -35,8 +35,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 840,
-        "y": 460,
+        "x": 980,
+        "y": 480,
         "wires": []
     },
     {
@@ -44,15 +44,15 @@
         "type": "function",
         "z": "99a9c02e78bb8cb1",
         "name": "function 2",
-        "func": "\nvar data = msg.payload;\n// LM35CZ \nvar tempLM35 = data.LM35CZ.value /10; //ON DIVISE PAR 10 CAR plage de tension reçue (0 à 500mV) et plage de temp(0 à 50°C)\n\n// Thermocouple\nvar tempTC = data.TC.value ;\n\n// PT100 \nvar tempPT100 = data.PT100.value;\n\nmsg.payload = {\n    TC:     { value: Math.round(tempTC * 10) / 10,   unit: \"C\" },\n    LM35CZ: { value: Math.round(tempLM35 * 10) / 10, unit: \"C\" },\n    PT100:  { value: tempPT100,                      unit: \"mV\" }\n};\n\n\nmsg.headers = {\"Content-Type\": \"application/json\"} ; \nreturn msg;",
+        "func": "\nvar data = msg.payload;\n// LM35CZ \nvar tempLM35 = data.LM35CZ.value /10 ; //On divise par 10 car plage de tension reçue (0 à 500mV) et plage de temps(0 à 50°C)\n\n// Thermocouple\nvar tempTC = data.TC.value / 51.7; //On divise par le pas entre 2 valeurs en µV\n\n// PT100 et ses composants\nvar tempPT100 = data.PT100.value; //valeur mv de Uab\nvar tempRPT = 100 * ((500 + (2 * data.PT100.value))/(500 - (2 * data.PT100.value)));   //Valeur resistance RPT\nvar tempTHETA = ((tempRPT/100)-1)/0.00385; //valeur de la temperature\n\n//On arrondis les valeurs afin d'obtenir des valeurs flottantes\nmsg.payload = {\n    TC:     { value: Math.round(tempTC * 10) / 10,   unit: \"C\" }, \n    LM35CZ: { value: Math.round(tempLM35*10) /10, unit: \"C\" },\n    PT100:  { value: Math.round(tempTHETA * 10) / 10, unit: \"C\" },\n    RPT: { value : tempRPT, unit:\"Ohm\"},\n    TensionUab: {value : tempPT100, unit: \"mv\"}\n};\n\n\nmsg.headers = {\"Content-Type\": \"application/json\"} ; \nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 420,
-        "y": 400,
+        "x": 540,
+        "y": 460,
         "wires": [
             [
                 "f924481a094d6752",
@@ -61,7 +61,9 @@
                 "e15145518675f540",
                 "1e83c3e0bf23192d",
                 "1d96b1d4c7c42143",
-                "7e6d9ae11d919f6b"
+                "7e6d9ae11d919f6b",
+                "577dc72820cd1162",
+                "d8dd8f750a990d31"
             ]
         ]
     },
@@ -71,7 +73,7 @@
         "z": "99a9c02e78bb8cb1",
         "name": "LM35CZ",
         "group": "58910d933383d0ea",
-        "order": 1,
+        "order": 4,
         "value": "payload.LM35CZ.value",
         "valueType": "msg",
         "width": 3,
@@ -113,8 +115,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 700,
-        "y": 260,
+        "x": 820,
+        "y": 320,
         "wires": [
             []
         ]
@@ -127,8 +129,8 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 250,
-        "y": 400,
+        "x": 390,
+        "y": 460,
         "wires": [
             [
                 "a511ce6c1170fcf6",
@@ -184,8 +186,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 590,
-        "y": 160,
+        "x": 710,
+        "y": 220,
         "wires": [
             []
         ]
@@ -196,7 +198,7 @@
         "z": "99a9c02e78bb8cb1",
         "name": "PT100",
         "group": "58910d933383d0ea",
-        "order": 2,
+        "order": 5,
         "value": "payload.PT100.value",
         "valueType": "msg",
         "width": 3,
@@ -238,12 +240,10 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 810,
-        "y": 360,
+        "x": 930,
+        "y": 420,
         "wires": [
-            [
-                "205ba1a66290f9d0"
-            ]
+            []
         ]
     },
     {
@@ -252,11 +252,11 @@
         "z": "99a9c02e78bb8cb1",
         "group": "58910d933383d0ea",
         "name": "graphe TC",
-        "label": "chart",
-        "order": 4,
+        "label": "graphe TC",
+        "order": 6,
         "chartType": "line",
-        "category": "payload.TC",
-        "categoryType": "msg",
+        "category": "TC",
+        "categoryType": "str",
         "xAxisLabel": "Temps",
         "xAxisProperty": "",
         "xAxisPropertyType": "timestamp",
@@ -273,11 +273,11 @@
         "bins": 10,
         "action": "append",
         "stackSeries": false,
-        "pointShape": "circle",
+        "pointShape": "line",
         "pointRadius": 4,
         "showLegend": true,
         "removeOlder": 1,
-        "removeOlderUnit": "3600",
+        "removeOlderUnit": "60",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -298,12 +298,12 @@
             "#e5e5e5"
         ],
         "gridColorDefault": true,
-        "width": 6,
+        "width": "3",
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 610,
-        "y": 100,
+        "x": 730,
+        "y": 160,
         "wires": [
             []
         ]
@@ -314,11 +314,11 @@
         "z": "99a9c02e78bb8cb1",
         "group": "58910d933383d0ea",
         "name": "graphe LM35CZ",
-        "label": "chart",
-        "order": 6,
+        "label": "graphe LM35CZ",
+        "order": 7,
         "chartType": "line",
-        "category": "payload.LM35CZ",
-        "categoryType": "msg",
+        "category": "LM35CZ",
+        "categoryType": "str",
         "xAxisLabel": "Temps",
         "xAxisProperty": "",
         "xAxisPropertyType": "timestamp",
@@ -328,18 +328,18 @@
         "xmin": "",
         "xmax": "",
         "yAxisLabel": "Temperature",
-        "yAxisProperty": "payload.LM35CZ",
+        "yAxisProperty": "payload.LM35CZ.value",
         "yAxisPropertyType": "msg",
         "ymin": "0",
         "ymax": "50",
         "bins": 10,
         "action": "append",
         "stackSeries": false,
-        "pointShape": "circle",
+        "pointShape": "line",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": 1,
-        "removeOlderUnit": "3600",
+        "removeOlder": "1",
+        "removeOlderUnit": "60",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -360,14 +360,16 @@
             "#e5e5e5"
         ],
         "gridColorDefault": true,
-        "width": 6,
+        "width": "3",
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 720,
-        "y": 220,
+        "x": 840,
+        "y": 280,
         "wires": [
-            []
+            [
+                "205ba1a66290f9d0"
+            ]
         ]
     },
     {
@@ -376,11 +378,11 @@
         "z": "99a9c02e78bb8cb1",
         "group": "58910d933383d0ea",
         "name": "graphe PT100",
-        "label": "chart",
-        "order": 5,
+        "label": "graphe PT100",
+        "order": 8,
         "chartType": "line",
-        "category": "payload.TC",
-        "categoryType": "msg",
+        "category": "PT100",
+        "categoryType": "str",
         "xAxisLabel": "Temps",
         "xAxisProperty": "",
         "xAxisPropertyType": "timestamp",
@@ -390,18 +392,18 @@
         "xmin": "",
         "xmax": "",
         "yAxisLabel": "Temperature",
-        "yAxisProperty": "payload.TC",
+        "yAxisProperty": "payload.PT100.value",
         "yAxisPropertyType": "msg",
         "ymin": "0",
         "ymax": "50",
         "bins": 10,
         "action": "append",
         "stackSeries": false,
-        "pointShape": "circle",
+        "pointShape": "line",
         "pointRadius": 4,
         "showLegend": true,
         "removeOlder": 1,
-        "removeOlderUnit": "3600",
+        "removeOlderUnit": "60",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -422,12 +424,12 @@
             "#e5e5e5"
         ],
         "gridColorDefault": true,
-        "width": 6,
+        "width": "3",
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 840,
-        "y": 320,
+        "x": 960,
+        "y": 380,
         "wires": [
             []
         ]
@@ -445,8 +447,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 260,
-        "y": 620,
+        "x": 380,
+        "y": 680,
         "wires": []
     },
     {
@@ -454,7 +456,7 @@
         "type": "debug",
         "z": "99a9c02e78bb8cb1",
         "name": "debug 3",
-        "active": false,
+        "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -462,8 +464,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 460,
-        "y": 560,
+        "x": 580,
+        "y": 620,
         "wires": []
     },
     {
@@ -479,8 +481,56 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 960,
-        "y": 360,
+        "x": 1080,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "577dc72820cd1162",
+        "type": "ui-text",
+        "z": "99a9c02e78bb8cb1",
+        "group": "58910d933383d0ea",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "VALEUR RPT ",
+        "label": "Valeur resistance RPT : ",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.RPT.value",
+        "valueType": "msg",
+        "x": 980,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "d8dd8f750a990d31",
+        "type": "ui-text",
+        "z": "99a9c02e78bb8cb1",
+        "group": "58910d933383d0ea",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "VALEUR TensionUab",
+        "label": "valeur tension Uab : ",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.TensionUab.value",
+        "valueType": "msg",
+        "x": 1020,
+        "y": 620,
         "wires": []
     },
     {
@@ -508,7 +558,7 @@
         "type": "ui-group",
         "name": "Mesure",
         "page": "4b7ee81711a80db7",
-        "width": 6,
+        "width": "9",
         "height": 1,
         "order": 1,
         "showTitle": true,
@@ -551,7 +601,7 @@
             }
         ],
         "tabs": [],
-        "order": 1,
+        "order": 2,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -562,7 +612,7 @@
         "name": "UI Name",
         "path": "/dashboard",
         "appIcon": "",
-        "includeClientData": true,
+        "includeClientData": false,
         "acceptsClientConfig": [
             "ui-notification",
             "ui-control"
@@ -581,11 +631,11 @@
         "type": "ui-theme",
         "name": "Default Theme",
         "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#0d74ce",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
+            "surface": "#3b4252",
+            "primary": "#88c0d0",
+            "bgPage": "#2e3440",
+            "groupBg": "#3b4252",
+            "groupOutline": "#4c566a"
         },
         "sizes": {
             "density": "default",
@@ -596,7 +646,7 @@
         }
     },
     {
-        "id": "de3aa982198ad8f5",
+        "id": "bd218d44b7883c7a",
         "type": "global-config",
         "env": [],
         "modules": {
