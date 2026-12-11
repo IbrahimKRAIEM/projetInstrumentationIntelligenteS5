@@ -312,15 +312,16 @@ static void AnalogSetDefault(void)
 	/* Disable PRES while setting up SAR voltage reference */
 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_RESET_CR4), (cr4 | 0x03u));
 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_RESET_CR5), (cr5 | 0x03u));
-	CY_SET_XTND_REG16((void CYFAR *)CYREG_PRT0_AMUX, 0xC220u);
+	CY_SET_XTND_REG8((void CYFAR *)CYREG_PRT0_AG, 0xE0u);
+	CY_SET_XTND_REG8((void CYFAR *)CYREG_PRT1_AG, 0x40u);
 	CY_SET_XTND_REG8((void CYFAR *)CYREG_SAR1_CSR1, 0x80u);
 	CY_SET_XTND_REG8((void CYFAR *)CYREG_SC1_SW0, 0x80u);
-	CY_SET_XTND_REG8((void CYFAR *)CYREG_SC2_SW3, 0x01u);
-	CY_SET_XTND_REG8((void CYFAR *)CYREG_SC3_SW7, 0x04u);
+	CY_SET_XTND_REG8((void CYFAR *)CYREG_SC2_SW7, 0x04u);
+	CY_SET_XTND_REG8((void CYFAR *)CYREG_SC3_SW0, 0x04u);
 	CY_SET_XTND_REG8((void CYFAR *)CYREG_DSM0_SW0, 0x40u);
 	CY_SET_XTND_REG8((void CYFAR *)CYREG_DSM0_SW4, 0x20u);
 	CY_SET_XTND_REG8((void CYFAR *)CYREG_SAR1_SW3, 0x20u);
-	CY_SET_XTND_REG8((void CYFAR *)CYREG_BUS_SW0, 0x80u);
+	CY_SET_XTND_REG8((void CYFAR *)CYREG_BUS_SW0, 0x90u);
 	CyDelayUs(10u); /* Allow vref to settle before re-enabling PRES */
 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_RESET_CR5), (cr5));
 	CY_SET_XTND_REG8((void CYFAR *)(CYREG_RESET_CR4), (cr4));
@@ -364,7 +365,7 @@ void SetAnalogRoutingPumps(uint8 enabled)
 /* This is an implementation detail of the AMux. Code that depends on it may be
    incompatible with other versions of PSoC Creator. */
 uint8 CYXDATA * const CYCODE AMux__addrTable[4] = {
-	(uint8 CYXDATA *)CYREG_SC3_SW8, (uint8 CYXDATA *)CYREG_SAR1_SW0, 
+	(uint8 CYXDATA *)CYREG_SC2_SW8, (uint8 CYXDATA *)CYREG_SAR1_SW0, 
 	(uint8 CYXDATA *)CYREG_SC1_SW8, (uint8 CYXDATA *)CYREG_SAR1_SW0, 
 };
 

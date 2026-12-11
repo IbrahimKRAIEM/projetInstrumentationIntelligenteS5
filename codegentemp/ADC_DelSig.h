@@ -97,12 +97,12 @@ CY_ISR_PROTO(ADC_DelSig_ISR4);
 
 /* Default configuration values from user parameters */
 #define ADC_DelSig_CFG1_RESOLUTION         (20u )
-#define ADC_DelSig_CFG1_INPUT_RANGE        (8u)
-#define ADC_DelSig_CFG1_SRATE              (61u)
+#define ADC_DelSig_CFG1_INPUT_RANGE        (10u)
+#define ADC_DelSig_CFG1_SRATE              (15u)
 #define ADC_DelSig_CFG1_REFERENCE          (0u)
 #define ADC_DelSig_CFG1_BUFFER_GAIN        (1u)
 #define ADC_DelSig_CFG1_CONV_MODE          (2u)
-#define ADC_DelSig_CFG1_INPUT_RANGE_VALUE  (0.256)
+#define ADC_DelSig_CFG1_INPUT_RANGE_VALUE  (0.064)
 #define ADC_DelSig_DEFAULT_STROBE                     (0u)
 #define ADC_DelSig_DEFAULT_INTERNAL_CLK               (1u)
 #define ADC_DelSig_DEFAULT_NUM_CONFIGS                (1u)
@@ -1337,13 +1337,13 @@ extern volatile int32 ADC_DelSig_CountsPerVolt;
 
 /* Default register settings for the Config 1 */
 /* Default Config
-* ADC_DelSig_CFG1 Sample Rate: 61 Samples per Second
+* ADC_DelSig_CFG1 Sample Rate: 15 Samples per Second
 * ADC_DelSig_CFG1 Conversion Mode: 2
 * ADC_DelSig_CFG1 Input Buffer Gain: 1
 * ADC_DelSig_CFG1 Reference: 0
-* ADC_DelSig_CFG1 Input Range: 8
+* ADC_DelSig_CFG1 Input Range: 10
 * ADC_DelSig_CFG1 Resolution: 20 bits
-* ADC_DelSig_CFG1 Clock: 999424 Hz
+* ADC_DelSig_CFG1 Clock: 245760 Hz
 */
 
 #define ADC_DelSig_CFG1_DEC_CR             (0x78u)
@@ -1366,19 +1366,19 @@ extern volatile int32 ADC_DelSig_CountsPerVolt;
 #define ADC_DelSig_CFG1_DSM_CR2            (0x7Au)
 #define ADC_DelSig_CFG1_DSM_CR3            (0x00u)
 #define ADC_DelSig_CFG1_DSM_CR4            (0x50u)
-#define ADC_DelSig_CFG1_DSM_CR5            (0x78u)
-#define ADC_DelSig_CFG1_DSM_CR6            (0x22u)
-#define ADC_DelSig_CFG1_DSM_CR7            (0x00u)
+#define ADC_DelSig_CFG1_DSM_CR5            (0x7Cu)
+#define ADC_DelSig_CFG1_DSM_CR6            (0x0Cu)
+#define ADC_DelSig_CFG1_DSM_CR7            (0x20u)
 #define ADC_DelSig_CFG1_DSM_CR8            (0x5Bu)
 #define ADC_DelSig_CFG1_DSM_CR9            (0x5Eu)
 #define ADC_DelSig_CFG1_DSM_CR10           (0x44u)
-#define ADC_DelSig_CFG1_DSM_CR11           (0x46u)
-#define ADC_DelSig_CFG1_DSM_CR12           (0x0Cu)
+#define ADC_DelSig_CFG1_DSM_CR11           (0x42u)
+#define ADC_DelSig_CFG1_DSM_CR12           (0x12u)
 #define ADC_DelSig_CFG1_DSM_CR13           (0x00u)
-#define ADC_DelSig_CFG1_DSM_CR14           (0x02u)
-#define ADC_DelSig_CFG1_DSM_CR15           (0x12u)
-#define ADC_DelSig_CFG1_DSM_CR16           (0x28u)
-#define ADC_DelSig_CFG1_DSM_CR17           (0xEBu)
+#define ADC_DelSig_CFG1_DSM_CR14           (0x01u)
+#define ADC_DelSig_CFG1_DSM_CR15           (0x11u)
+#define ADC_DelSig_CFG1_DSM_CR16           (0x19u)
+#define ADC_DelSig_CFG1_DSM_CR17           (0x97u)
 #define ADC_DelSig_CFG1_DSM_REF0           (0x44u)
 #define ADC_DelSig_CFG1_DSM_REF1           (0x00u)
 #define ADC_DelSig_CFG1_DSM_REF2           (0x58u)
@@ -1387,7 +1387,7 @@ extern volatile int32 ADC_DelSig_CountsPerVolt;
 #define ADC_DelSig_CFG1_DSM_DEM1           (0x00u)
 #define ADC_DelSig_CFG1_DSM_MISC           (0x00u)
 #define ADC_DelSig_CFG1_DSM_CLK            (0x18u)
-#define ADC_DelSig_CFG1_DSM_BUF0           (0x01u)
+#define ADC_DelSig_CFG1_DSM_BUF0           (0x05u)
 #define ADC_DelSig_CFG1_DSM_BUF1           (0x01u)
 #define ADC_DelSig_CFG1_DSM_BUF2           (0x00u)
 #define ADC_DelSig_CFG1_DSM_BUF3           (0x0Au)
@@ -1395,20 +1395,20 @@ extern volatile int32 ADC_DelSig_CountsPerVolt;
 #define ADC_DelSig_CFG1_DSM_OUT1           (0x00u)
 #define ADC_DelSig_CFG1_DSM_SW3            (0x00u)
 #define ADC_DelSig_CFG1_CLOCKS_PER_SAMPLE  (0x4000u)
-#define ADC_DelSig_CFG1_CLOCK_FREQ         (999424u)
+#define ADC_DelSig_CFG1_CLOCK_FREQ         (245760u)
 #define ADC_DelSig_CFG1_CP_CLOCK_FREQ      (4000000u)
 #define ADC_DelSig_CFG1_REFERENCE_VOLTAGE  (1.0240)
-#define ADC_DelSig_CFG1_COUNTS_PER_VOLT    (2048000)
-#define ADC_DelSig_CFG1_IDEAL_DEC_GAIN     (0x90B9u)
+#define ADC_DelSig_CFG1_COUNTS_PER_VOLT    (8192000)
+#define ADC_DelSig_CFG1_IDEAL_DEC_GAIN     (0x8EE2u)
 #define ADC_DelSig_CFG1_IDEAL_ODDDEC_GAIN  (0x8000u)
 
 #define ADC_DelSig_CFG1_ALIGNMENT          (0u)
-#define ADC_DelSig_CFG1_ADC_CLK_DIVIDER    (23u)
+#define ADC_DelSig_CFG1_ADC_CLK_DIVIDER    (97u)
 #define ADC_DelSig_CFG1_CP_CLK_DIVIDER     (5u)
 
 /* Input and DAC Cap values in pF */
-#define ADC_DelSig_CFG1_IPCAP1VALUE        (0x2EE0u)
-#define ADC_DelSig_CFG1_DACAPVALUE         (0x0D40u)
+#define ADC_DelSig_CFG1_IPCAP1VALUE        (0x4330u)
+#define ADC_DelSig_CFG1_DACAPVALUE         (0x04B0u)
 
 /* Below defines are deprecated and should not be used. These are provided
 *   just to keep the component backward compatible

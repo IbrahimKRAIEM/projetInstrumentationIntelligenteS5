@@ -6,7 +6,7 @@
 
 #Build Date:         Sep  9 2019 11:47:43
 
-#File Generated:     Nov 23 2026 10:37:37
+#File Generated:     Dec 7 2026 16:26:30
 
 #Purpose:            
 
@@ -82,8 +82,8 @@ analysis after routing.
 Number of clocks: 15
 Clock: ADC_DelSig_Ext_CP_Clk | Frequency: N/A       | Target:  24.0 MHz
 Clock: ADC_DelSig_Ext_CP_Clk(routed) | Frequency: N/A       | Target:  24.0 MHz
-Clock: ADC_DelSig_theACLK   | Frequency: N/A       | Target:   1.0 MHz
-Clock: ADC_DelSig_theACLK(fixed-function) | Frequency: N/A       | Target:   1.0 MHz
+Clock: ADC_DelSig_theACLK   | Frequency: N/A       | Target:   0.2 MHz
+Clock: ADC_DelSig_theACLK(fixed-function) | Frequency: N/A       | Target:   0.2 MHz
 Clock: ADC_SAR_theACLK      | Frequency: N/A       | Target:  12.0 MHz
 Clock: ADC_SAR_theACLK(fixed-function) | Frequency: N/A       | Target:  12.0 MHz
 Clock: Clock                | Frequency: N/A       | Target:   0.0 MHz
@@ -109,8 +109,8 @@ Phase 7
 Number of clocks: 15
 Clock: ADC_DelSig_Ext_CP_Clk | Frequency: N/A       | Target:  24.0 MHz
 Clock: ADC_DelSig_Ext_CP_Clk(routed) | Frequency: N/A       | Target:  24.0 MHz
-Clock: ADC_DelSig_theACLK   | Frequency: N/A       | Target:   1.0 MHz
-Clock: ADC_DelSig_theACLK(fixed-function) | Frequency: N/A       | Target:   1.0 MHz
+Clock: ADC_DelSig_theACLK   | Frequency: N/A       | Target:   0.2 MHz
+Clock: ADC_DelSig_theACLK(fixed-function) | Frequency: N/A       | Target:   0.2 MHz
 Clock: ADC_SAR_theACLK      | Frequency: N/A       | Target:  12.0 MHz
 Clock: ADC_SAR_theACLK(fixed-function) | Frequency: N/A       | Target:  12.0 MHz
 Clock: Clock                | Frequency: N/A       | Target:   0.0 MHz
@@ -159,8 +159,8 @@ analysis after routing.
 Number of clocks: 15
 Clock: ADC_DelSig_Ext_CP_Clk | Frequency: N/A       | Target:  24.0 MHz
 Clock: ADC_DelSig_Ext_CP_Clk(routed) | Frequency: N/A       | Target:  24.0 MHz
-Clock: ADC_DelSig_theACLK   | Frequency: N/A       | Target:   1.0 MHz
-Clock: ADC_DelSig_theACLK(fixed-function) | Frequency: N/A       | Target:   1.0 MHz
+Clock: ADC_DelSig_theACLK   | Frequency: N/A       | Target:   0.2 MHz
+Clock: ADC_DelSig_theACLK(fixed-function) | Frequency: N/A       | Target:   0.2 MHz
 Clock: ADC_SAR_theACLK      | Frequency: N/A       | Target:  12.0 MHz
 Clock: ADC_SAR_theACLK(fixed-function) | Frequency: N/A       | Target:  12.0 MHz
 Clock: Clock                | Frequency: N/A       | Target:   0.0 MHz

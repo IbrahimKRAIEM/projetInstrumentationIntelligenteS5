@@ -1,5 +1,5 @@
 -- Project:   C:\Users\prepa\Downloads\travaux\PAII-V3\ProjetINSTRU.cydsn\ProjetINSTRU.cyprj
--- Generated: 11/23/2026 10:37:38
+-- Generated: 12/07/2026 16:26:31
 -- PSoC Creator  4.4
 
 ENTITY ProjetINSTRU IS
@@ -180,9 +180,9 @@ ARCHITECTURE __DEFAULT__ OF ProjetINSTRU IS
     ATTRIBUTE lib_model OF \ADC_SAR:Bypass(0)\ : LABEL IS "iocell5";
     ATTRIBUTE Location OF \ADC_SAR:Bypass(0)\ : LABEL IS "P0[2]";
     ATTRIBUTE lib_model OF TC(0) : LABEL IS "iocell6";
-    ATTRIBUTE Location OF TC(0) : LABEL IS "P0[5]";
+    ATTRIBUTE Location OF TC(0) : LABEL IS "P1[6]";
     ATTRIBUTE lib_model OF VB_PT100(0) : LABEL IS "iocell7";
-    ATTRIBUTE Location OF VB_PT100(0) : LABEL IS "P0[1]";
+    ATTRIBUTE Location OF VB_PT100(0) : LABEL IS "P0[5]";
     ATTRIBUTE lib_model OF Net_86 : LABEL IS "macrocell1";
     ATTRIBUTE Location OF Net_86 : LABEL IS "U(0,1)";
     ATTRIBUTE lib_model OF \UART:BUART:counter_load_not\ : LABEL IS "macrocell2";
@@ -219,8 +219,8 @@ ARCHITECTURE __DEFAULT__ OF ProjetINSTRU IS
     ATTRIBUTE Location OF \UART:BUART:sRX:RxSts\ : LABEL IS "U(1,0)";
     ATTRIBUTE Location OF \ADC_SAR:IRQ\ : LABEL IS "[IntrContainer=(0)][IntrId=(0)]";
     ATTRIBUTE Location OF \ADC_SAR:ADC_SAR\ : LABEL IS "F(SAR,1)";
-    ATTRIBUTE Location OF \PGA_2:SC\ : LABEL IS "F(SC,3)";
-    ATTRIBUTE Location OF \PGA_1:SC\ : LABEL IS "F(SC,2)";
+    ATTRIBUTE Location OF \PGA_2:SC\ : LABEL IS "F(SC,2)";
+    ATTRIBUTE Location OF \PGA_1:SC\ : LABEL IS "F(SC,3)";
     ATTRIBUTE Location OF \PGA_3:SC\ : LABEL IS "F(SC,1)";
     ATTRIBUTE lib_model OF \UART:BUART:txn\ : LABEL IS "macrocell10";
     ATTRIBUTE Location OF \UART:BUART:txn\ : LABEL IS "U(1,1)";

@@ -2,7 +2,7 @@
 --	Conversion of ProjetINSTRU.v to vh2:
 --
 --	Cypress Semiconductor - WARP Version 6.3 IR 41
---	Mon Nov 23 10:37:35 2026
+--	Mon Dec 07 16:26:29 2026
 --
 
 USE cypress.cypress.all;
@@ -28,7 +28,7 @@ TERMINAL \ADC_DelSig:Net_35\ : bit;
 TERMINAL \ADC_DelSig:Net_34\ : bit;
 TERMINAL \ADC_DelSig:Net_677\ : bit;
 SIGNAL \ADC_DelSig:Net_488\ : bit;
-TERMINAL Net_269 : bit;
+TERMINAL Net_389 : bit;
 TERMINAL \ADC_DelSig:Net_520\ : bit;
 SIGNAL \ADC_DelSig:Net_481\ : bit;
 SIGNAL \ADC_DelSig:Net_482\ : bit;
@@ -71,6 +71,7 @@ SIGNAL \UART:Net_9\ : bit;
 SIGNAL \UART:Net_61\ : bit;
 SIGNAL \UART:BUART:clock_op\ : bit;
 SIGNAL \UART:BUART:reset_reg\ : bit;
+SIGNAL Net_80 : bit;
 SIGNAL \UART:BUART:tx_hd_send_break\ : bit;
 SIGNAL \UART:BUART:HalfDuplexSend\ : bit;
 SIGNAL \UART:BUART:FinalParityType_1\ : bit;
@@ -434,7 +435,7 @@ SIGNAL \ADC_SAR:Net_385\ : bit;
 SIGNAL \ADC_SAR:Net_381\ : bit;
 SIGNAL \ADC_SAR:Net_188\ : bit;
 SIGNAL \ADC_SAR:Net_221\ : bit;
-TERMINAL Net_322 : bit;
+TERMINAL Net_388 : bit;
 TERMINAL \ADC_SAR:Net_126\ : bit;
 TERMINAL \ADC_SAR:Net_215\ : bit;
 TERMINAL \ADC_SAR:Net_257\ : bit;
@@ -471,7 +472,7 @@ SIGNAL tmpIO_0__TC_net_0 : bit;
 TERMINAL tmpSIOVREF__TC_net_0 : bit;
 SIGNAL tmpINTERRUPT_0__TC_net_0 : bit;
 TERMINAL Net_376 : bit;
-TERMINAL Net_277 : bit;
+TERMINAL Net_322 : bit;
 TERMINAL \PGA_2:Net_17\ : bit;
 TERMINAL Net_331 : bit;
 SIGNAL \PGA_2:Net_37\ : bit;
@@ -682,7 +683,7 @@ Clock:cy_clock_v1_0
 	GENERIC MAP(cy_registers=>"",
 		resolution=>20)
 	PORT MAP(aclock=>\ADC_DelSig:Net_488\,
-		vplus=>Net_269,
+		vplus=>Net_389,
 		vminus=>\ADC_DelSig:Net_520\,
 		modbit=>Net_12,
 		reset_udb=>Net_12,
@@ -742,7 +743,7 @@ Clock:cy_clock_v1_0
 		id=>"7430e0b9-18d4-469d-b3e6-2b50f871b241/edd15f43-b66b-457b-be3a-5342345270c8",
 		source_clock_id=>"61737EF6-3B74-48f9-8B91-F7473A442AE7",
 		divisor=>0,
-		period=>"1001001001.001",
+		period=>"4081632653.06122",
 		is_direct=>'0',
 		is_digital=>'0')
 	PORT MAP(clock_out=>\ADC_DelSig:Net_488\,
@@ -1328,7 +1329,7 @@ VA_PT100:cy_psoc3_pins_v1_10
 	PORT MAP(oe=>(tmpOE__LM35CZ_net_0),
 		y=>(Net_12),
 		fb=>(tmpFB_0__VA_PT100_net_0),
-		analog=>Net_269,
+		analog=>Net_389,
 		io=>(tmpIO_0__VA_PT100_net_0),
 		siovref=>(tmpSIOVREF__VA_PT100_net_0),
 		annotation=>(open),
@@ -1360,7 +1361,7 @@ VA_PT100:cy_psoc3_pins_v1_10
 		dig_domain_out=>\ADC_SAR:Net_381\);
 \ADC_SAR:ADC_SAR\:cy_psoc5_sar_v2_0
 	GENERIC MAP(cy_registers=>"")
-	PORT MAP(vplus=>Net_322,
+	PORT MAP(vplus=>Net_388,
 		vminus=>\ADC_SAR:Net_126\,
 		ext_pin=>\ADC_SAR:Net_215\,
 		vrefhi_out=>\ADC_SAR:Net_257\,
@@ -1552,9 +1553,9 @@ AMux:cy_psoc3_amux_v1_0
 		init_mux_sel=>"00",
 		api_type=>0,
 		connect_mode=>1)
-	PORT MAP(muxin=>(Net_376, Net_277),
+	PORT MAP(muxin=>(Net_376, Net_322),
 		hw_ctrl_en=>(others => Net_12),
-		vout=>Net_322);
+		vout=>Net_388);
 \PGA_2:SC\:cy_psoc3_scblock_v1_0
 	GENERIC MAP(cy_registers=>"")
 	PORT MAP(vref=>\PGA_2:Net_17\,
@@ -1564,7 +1565,7 @@ AMux:cy_psoc3_amux_v1_0
 		clk_udb=>Net_12,
 		dyn_cntl=>Net_12,
 		modout_sync=>\PGA_2:Net_41\,
-		vout=>Net_277);
+		vout=>Net_322);
 \PGA_2:cy_analog_virtualmux_1_connect\:cy_connect_v1_0
 	GENERIC MAP(sig_width=>1,
 		is_net_join=>'0')

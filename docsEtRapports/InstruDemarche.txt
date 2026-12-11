@@ -1,0 +1,13 @@
+1 projet par partie : 
+
+1.com UART en JSON
+2.LM35CZ + com UART en JSON
+3.PT100 + com UART en JSON
+4.TC + Com UART en JSON
+
+
+Réalisation des tests projet par projet et relevé des problèmes
+1->
+2->
+3->
+4->
