@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "fonction.h"
-#define N 153 // on utilise N à calculer caracteres +1 pour le \0
+#define N 129 // on utilise 128 caracteres +1 pour le \0
 static char message[N];
 
 void startup()
