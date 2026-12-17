@@ -100,7 +100,7 @@ CY_ISR_PROTO(ADC_DelSig_ISR4);
 #define ADC_DelSig_CFG1_INPUT_RANGE        (10u)
 #define ADC_DelSig_CFG1_SRATE              (15u)
 #define ADC_DelSig_CFG1_REFERENCE          (0u)
-#define ADC_DelSig_CFG1_BUFFER_GAIN        (1u)
+#define ADC_DelSig_CFG1_BUFFER_GAIN        (2u)
 #define ADC_DelSig_CFG1_CONV_MODE          (2u)
 #define ADC_DelSig_CFG1_INPUT_RANGE_VALUE  (0.064)
 #define ADC_DelSig_DEFAULT_STROBE                     (0u)
@@ -1339,7 +1339,7 @@ extern volatile int32 ADC_DelSig_CountsPerVolt;
 /* Default Config
 * ADC_DelSig_CFG1 Sample Rate: 15 Samples per Second
 * ADC_DelSig_CFG1 Conversion Mode: 2
-* ADC_DelSig_CFG1 Input Buffer Gain: 1
+* ADC_DelSig_CFG1 Input Buffer Gain: 2
 * ADC_DelSig_CFG1 Reference: 0
 * ADC_DelSig_CFG1 Input Range: 10
 * ADC_DelSig_CFG1 Resolution: 20 bits
@@ -1388,7 +1388,7 @@ extern volatile int32 ADC_DelSig_CountsPerVolt;
 #define ADC_DelSig_CFG1_DSM_MISC           (0x00u)
 #define ADC_DelSig_CFG1_DSM_CLK            (0x18u)
 #define ADC_DelSig_CFG1_DSM_BUF0           (0x05u)
-#define ADC_DelSig_CFG1_DSM_BUF1           (0x01u)
+#define ADC_DelSig_CFG1_DSM_BUF1           (0x05u)
 #define ADC_DelSig_CFG1_DSM_BUF2           (0x00u)
 #define ADC_DelSig_CFG1_DSM_BUF3           (0x0Au)
 #define ADC_DelSig_CFG1_DSM_OUT0           (0x00u)
@@ -1506,7 +1506,7 @@ extern volatile int32 ADC_DelSig_CountsPerVolt;
 #define ADC_DelSig_CFG2_REFERENCE          (0u)
 #define ADC_DelSig_CFG2_BUFFER_GAIN        (1u)
 #define ADC_DelSig_CFG2_ALIGNMENT          (0u)
-#define ADC_DelSig_CFG2_ADC_CLK_DIVIDER    (37u)
+#define ADC_DelSig_CFG2_ADC_CLK_DIVIDER    (47u)
 #define ADC_DelSig_CFG2_CP_CLK_DIVIDER     (5u)
 
 /* Input and DAC Cap values in pF */
